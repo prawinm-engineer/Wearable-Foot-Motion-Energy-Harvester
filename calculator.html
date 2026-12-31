@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foot motion | Capacitor energy</title>
+<style>
+body{margin:6vh auto;max-width:740px;padding:0 5vw;background:#0b1e24;color:#eaf5ee;font:17px/1.55 system-ui}
+header,small{font:bold 14px monospace;color:#85e3bf;letter-spacing:1px}h1{font:normal clamp(32px,6vw,52px)/1.1 Georgia}
+section{padding:24px;border-radius:18px;background:#14353b}input{width:100%;accent-color:#75dfb5;margin:18px 0}
+output{float:right;font-weight:bold}p{color:#c1d4d7}strong{color:#ffcf79}article{font-size:22px}
+</style>
+<header>FOOT MOTION / CAPACITOR LAB</header>
+<h1>How much energy does walking store?</h1>
+<p>Explore a charging interval on the 2,200 µF storage capacitor. The reported walking range was 1.8–2.1 V after 60–90 seconds. The 2.4 V switching point came from a separate bench test.</p>
+<section>
+<label for="v">Final voltage</label><output id="volts"></output>
+<input type="range" min="0" max="3" value="2.1" step=".01" id="v">
+<label for="t">Elapsed time</label><output id="seconds"></output>
+<input type="range" min="30" max="120" value="75" step="1" id="t">
+<article aria-live="polite"><div>Stored energy <output id="energy"></output></div><div>Mean storage rate <output id="power"></output></div><p id="gap"></p></article>
+</section>
+<p>Assuming an initially discharged capacitor, E = ½CV². Divide by elapsed time to estimate mean net storage rate. Slider combinations are hypothetical. This does not measure generator output, losses or power delivered to a load.</p>
+<script>
+const el=id=>document.getElementById(id);
+function render(){
+ const v=Number(el('v').value), t=Number(el('t').value), e=1.1*v*v;
+ el('volts').textContent=v.toFixed(2)+' V';
+ el('seconds').textContent=t+' s';
+ el('energy').textContent=e.toFixed(2)+' mJ';
+ el('power').textContent=(1000*e/t).toFixed(1)+' µW';
+ el('gap').textContent=v<2.4?(2.4-v).toFixed(2)+' V below the bench threshold.':'At or above the bench threshold in this scenario.';
+}
+el('v').oninput=el('t').oninput=render;render();
+</script></html>
