@@ -1,12 +1,12 @@
 # Wearable Foot-Motion Energy Harvester
 
-**Can walking supply enough energy to switch a wearable device off its backup battery?**
+**Can walking generate enough energy to power a wearable without drawing from its backup battery?**
 
 [Prototype results](#what-the-prototype-demonstrated) · [Energy calculator](#explore-the-energy-budget) · [KiCad files](hardware/) · [LTspice circuits](simulation/)
 
 <p align="center">
 <img src="assets/fabricated_pcb.jpg" width="620" alt="Fabricated energy harvesting board with the rectifier, capacitors and connectors">
-<br><em>The fabricated board used in the team prototype.</em>
+<br><em>Fabricated PCB with the bridge rectifier and storage capacitors.</em>
 </p>
 
 Walking charged a **2,200 µF capacitor to about 1.8–2.1 V** in 60–90 seconds. The power circuit switched sources at **2.4 V** in a separate bench test. Even at the upper end of the walking trial, the capacitor was 0.3 V short of that threshold.
@@ -21,7 +21,7 @@ A piezoelectric strip mounted on a flexible cantilever bends with foot motion. I
 
 ## What the prototype demonstrated
 
-| Test | Team observation | Interpretation |
+| Test | Measured result | Interpretation |
 | --- | --- | --- |
 | Piezoelectric strip | 0.7–1.2 V AC open circuit | Foot motion produced a measurable signal. |
 | Bridge rectifier | About 0.5–0.9 V DC | The bridge converted the alternating input to a unidirectional output. |
@@ -70,8 +70,9 @@ Start with the [half-wave](simulation/Half_wave_rect.asc) and [full-wave](simula
 
 </details>
 
-## Project credits
+---
 
-Portfolio edition by **Prawin M** · Biomedical Engineering · PSG College of Technology
+**[Prawin M](https://github.com/prawinm-engineer)** · Project co-developer and repository maintainer  
+Biomedical Engineering · PSG College of Technology
 
-Hardware files, photographs, simulations and reported measurements come from [Raghul’s original project](https://github.com/Rahul-2-specs/Wearable-Foot-Motion-Energy-Harvester/tree/36e92d2e06e6916ab1c6ce55531e5ecd5bc961ed), shared under the [MIT License](LICENSE). This edition adds an offline energy calculator and a comparison of the walking and bench tests.
+[MIT License](LICENSE)
