@@ -2,7 +2,7 @@
 
 **Can walking generate enough energy to power a wearable without drawing from its backup battery?**
 
-[Prototype results](#what-the-prototype-demonstrated) · [Energy calculator](#explore-the-energy-budget) · [KiCad files](hardware/) · [LTspice circuits](simulation/)
+[Prototype results](#what-the-prototype-demonstrated) · [Energy budget](#explore-the-energy-budget) · [KiCad files](hardware/) · [LTspice circuits](simulation/)
 
 <p align="center">
 <img src="assets/fabricated_pcb.jpg" width="620" alt="Fabricated energy harvesting board with the rectifier, capacitors and connectors">
@@ -38,7 +38,7 @@ The readings come from separate test conditions. The records do not establish co
 
 ## Explore the energy budget
 
-[Download the repository](https://github.com/prawinm-engineer/Wearable-Foot-Motion-Energy-Harvester/archive/refs/heads/main.zip), extract it and open **calculator.html** in a browser. Adjust voltage and charging time to see the stored energy, mean storage rate and distance from the switching threshold.
+Open [the bridge circuit](simulation/db107.asc) and [switching circuit](simulation/switching_circuit.asc) in LTspice to explore the design.
 
 For a capacitor, stored energy is $E = \tfrac{1}{2}CV^2$. At 2.4 V the nominal capacitor holds **6.34 mJ**. Starting at 2.1 V, the remaining gap is about **1.49 mJ** before accounting for losses or a connected load.
 
